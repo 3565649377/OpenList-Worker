@@ -1,7 +1,7 @@
 import { Hono } from "hono"
 import type { Context } from "hono"
 import { cors } from "hono/cors"
-import { getDb, getKvStatus } from "../internal/model/db"
+import { getDb, getStoreStatus } from "../internal/model/db"
 import {
   isServerlessRuntime,
   NO_STORAGE_MESSAGE,
@@ -431,7 +431,7 @@ export function setupRouter(app: Hono) {
 
     let kv: any
     try {
-      kv = await getKvStatus(c.env)
+      kv = await getStoreStatus(c.env)
     } catch (err: any) {
       healthy = false
       kv = {
